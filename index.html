@@ -96,7 +96,21 @@
 .photo-tap.prev{left:0;justify-content:flex-start}.photo-tap.next{right:0;justify-content:flex-end}.photo-tap span{background:#1012179c;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;margin:8px;font-size:25px;font-weight:400;pointer-events:none}.photo-tap[aria-disabled=true] span{visibility:hidden}.photo-tap:focus-visible{outline:2px solid white;outline-offset:-3px}.photo-counter{position:absolute;right:10px;top:10px;z-index:3;background:#111419b8;color:white;border-radius:99px;padding:5px 9px;font-size:12px;pointer-events:none}.photo-dots{display:flex;gap:5px;justify-content:center;position:absolute;bottom:12px;left:0;right:0;z-index:3;pointer-events:none}.photo-dots i{width:6px;height:6px;border-radius:50%;background:#ffffff70;box-shadow:0 0 3px #000}.photo-dots i.active{background:white}.feed-swipe .swipe-feedback{z-index:4}.feed-swipe.has-album .swipe-tip{bottom:24px;z-index:3}.feed-swipe.has-album .feed-media-label{bottom:24px;z-index:3}.album-preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.album-preview>div{position:relative;min-width:0}.album-preview img{margin:0;width:100%;aspect-ratio:1;object-fit:cover}.album-preview button{position:absolute;right:3px;top:3px;background:#111419c9;color:white;padding:4px 8px;min-height:30px;border-radius:8px}.album-count{position:absolute;top:7px;left:7px;background:#111419c9;color:white;border-radius:6px;padding:4px 6px;font-size:11px}
 /* Album test: prominent navigation, including on small mobile screens. */
 .feed-swipe.has-album .photo-tap{z-index:6}.feed-swipe.has-album .photo-counter{z-index:7;top:12px;right:12px;font-size:13px;font-weight:700;background:#111419ed}.feed-swipe.has-album .photo-tap span{width:40px;height:40px;background:#111419c9;font-size:30px}.feed-swipe.has-album .photo-dots{z-index:7}.feed-swipe.has-album .swipe-feedback{z-index:7;pointer-events:none}.feed-swipe.has-album .swipe-tip{pointer-events:none}
-</style><meta name="social-build" content="album-test-2">
+
+/* Responsive gestures: keep photos mounted and move the GPU-friendly strip. */
+.photo-content.album-track{display:flex;height:100%;width:100%;transform:translate3d(var(--album-offset,0%),0,0);transition:transform 230ms cubic-bezier(.22,.75,.25,1);will-change:transform}
+.album-track .album-frame{flex:0 0 100%;width:100%;height:100%;overflow:hidden}.album-frame img,.album-frame svg{width:100%;height:100%;object-fit:cover;display:block}
+.feed-swipe .swipe-visual{transform:translate3d(var(--swipe-x,0px),0,0) rotate(var(--swipe-rotate,0deg));transition:transform 240ms cubic-bezier(.18,.8,.24,1);transform-origin:center 78%}
+.feed-swipe.dragging .swipe-visual{transition:none;will-change:transform}
+.feed-swipe .photo-tap{touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;outline-offset:-3px}
+.feed-swipe .photo-tap span{transition:transform 100ms ease,background 100ms ease}
+.feed-swipe .photo-tap:active span{transform:scale(.9);background:#101217ef}
+.feed-swipe.dragging .photo-tap span{opacity:.35}
+.feed-swipe .swipe-feedback{transition:opacity 180ms ease-out}
+.feed-swipe .photo-dots i{transition:background 120ms ease,transform 120ms ease}.feed-swipe .photo-dots i.active{transform:scale(1.25)}
+.creator-feature-track{scroll-snap-stop:always;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.creator-feature-card{scroll-snap-stop:always}
+@media(prefers-reduced-motion:reduce){.photo-content.album-track,.feed-swipe .swipe-visual,.feed-swipe .photo-tap span,.feed-swipe .photo-dots i{transition:none}.feed-swipe .swipe-visual{transform:translate3d(var(--swipe-x,0px),0,0)}}
+</style><meta name="social-build" content="smooth-gestures-3">
 </head><body>
 <div class="layout"><aside class="side"><div><div class="brand">social<span class="green">.</span></div><small>Creators & markets</small></div><div class="header-tools"><span class="tag">MASTER V1 · PAPER DEMO</span><button id="openSettings" class="settings-open" data-action="settings" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.9 1.9-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.7V20a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1L7.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6v-2.7h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.9-1.9.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1.1-1.5V5h2.7v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.9 1.9-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1.1h.1V14h-.1a1.7 1.7 0 0 0-1.5 1Z" transform="translate(-1 -0.5)"/></svg></button></div><nav class="nav" id="nav"></nav></aside><main id="main"></main><aside class="right" id="right"></aside></div><nav class="mobile" id="mobile"></nav><div role="status" id="toast"></div><div id="settingsPanel" class="settings-panel" hidden><section class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="row between"><h2 id="settingsTitle" style="margin:0">Settings</h2><button id="closeSettings" data-action="closeSettings" aria-label="Close settings">✕</button></div><div class="settings-switch"><div><b>Haptic feedback</b><p class="muted" style="font-size:13px">Vibrate when you like or dislike a post.</p></div><button id="hapticsToggle" data-action="toggleHaptics" role="switch" aria-label="Haptic feedback" aria-checked="true"><span></span></button></div><p class="notice" id="hapticsStatus"></p><button id="testHaptics" data-action="testHaptics">Test vibration</button></section></div>
 <script type="module">
@@ -222,15 +236,15 @@ function stepPhoto(p,delta){
  const photos=postPhotos(p),index=photoIndex(p),next=Math.max(0,Math.min(photos.length-1,index+delta));if(next===index)return false;
  photoIndices.set(p.id,next);
  const card=document.getElementById("feed-"+p.id),stage=card?.querySelector?.(".feed-media");if(stage){
- const content=stage.querySelector(".photo-content");if(content)content.innerHTML=photoVisual(p,photos[next],p.type==="Reel");
+ const content=stage.querySelector(".photo-content");if(content)content.style.setProperty("--album-offset",(-next*100)+"%");
  const counter=stage.querySelector(".photo-counter");if(counter)counter.textContent="Photo "+(next+1)+" / "+photos.length;
- const dots=stage.querySelector(".photo-dots");if(dots)dots.innerHTML=albumDots(photos.length,next);
+ const dots=stage.querySelector(".photo-dots");if(dots){const items=dots.children;for(let i=0;i<items.length;i++)items[i].classList.toggle("active",i===next);}if(content?.children)for(let i=0;i<content.children.length;i++)content.children[i].setAttribute("aria-hidden",String(i!==next));
  stage.querySelector(".photo-tap.prev")?.setAttribute("aria-disabled",String(next===0));stage.querySelector(".photo-tap.next")?.setAttribute("aria-disabled",String(next===photos.length-1));
  }return true;
 }
 function swipeMedia(p,isReel){
  const photos=postPhotos(p);if(!photos.length)return "";
- const index=photoIndex(p),photo=photos[index],visual='<div class="photo-content">'+photoVisual(p,photo,isReel)+'</div>';
+ const index=photoIndex(p),photo=photos[index],visual=photos.length>1?'<div class="photo-content album-track" style="--album-offset:'+(-index*100)+'%">'+photos.map((item,i)=>'<div class="album-frame" aria-hidden="'+(i!==index)+'">'+photoVisual(p,item,isReel)+'</div>').join("")+'</div>':'<div class="photo-content">'+photoVisual(p,photo,isReel)+'</div>';
  const label=photo.src?'':'<span class="feed-media-label">'+(isReel?'Reel cover · demo':'Illustrated demo')+'</span>';
  const eligible=p.type==="Post"||isReel;
  if(!eligible)return '<div class="feed-media">'+visual+label+'</div>';
@@ -309,7 +323,7 @@ function creatorPage(){
 }
 function positionFeature(index,animate=true){
  const track=document.getElementById("featureTrack"),count=featuredPosts().length;if(!track||!count)return;featureIndex=((index%count)+count)%count;
- const slide=track.children?.[featureIndex];if(slide&&typeof track.scrollTo==="function")track.scrollTo({left:slide.offsetLeft-track.children[0].offsetLeft,behavior:animate?"smooth":"instant"});
+ const slide=track.children?.[featureIndex];if(slide&&typeof track.scrollTo==="function")track.scrollTo({left:slide.offsetLeft-track.children[0].offsetLeft,behavior:animate&&!reducedMotion()?"smooth":"instant"});
  const pos=document.getElementById("featurePosition");if(pos)pos.textContent=(featureIndex+1)+" / "+count;
 }
 document.addEventListener("scroll",e=>{const t=e.target;if(t?.id!=="featureTrack"||!t.children?.length)return;const step=t.children.length>1?t.children[1].offsetLeft-t.children[0].offsetLeft:t.clientWidth;if(step>0){featureIndex=Math.max(0,Math.min(t.children.length-1,Math.round(t.scrollLeft/step)));const pos=document.getElementById("featurePosition");if(pos)pos.textContent=(featureIndex+1)+" / "+t.children.length;}},true);
@@ -369,43 +383,59 @@ function updateReaction(id,direction,toggle=false){
 }
 function applySwipeReaction(id,direction){const p=state.posts.find(x=>x.id===id);return !!p&&["Post","Reel"].includes(p.type)&&updateReaction(id,direction);}
 function swipeDirection(dx,dy,threshold){return Math.abs(dx)>=threshold&&Math.abs(dx)>1.4*Math.abs(dy)?(dx>0?"like":"dislike"):null;}
-let swipe=null,swipeClickUntil=0;
+let swipe=null,swipeClickUntil=0,swipeClickPost=null;
+const gestureClock=()=>typeof performance!=="undefined"?performance.now():Date.now();
+const reducedMotion=()=>typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function suppressMediaClick(s){swipeClickUntil=Date.now()+450;swipeClickPost=s.id;}
+function cancelGestureFrame(s){if(s.frame!==null&&typeof cancelAnimationFrame==="function")cancelAnimationFrame(s.frame);s.frame=null;}
+function paintSwipe(s){
+ s.frame=null;if(swipe!==s||s.axis!=="x")return;
+ const dx=s.dx,direction=dx>=0?"like":"dislike",opacity=Math.min(1,Math.abs(dx)/s.threshold);
+ const shift=Math.sign(dx)*Math.min(s.width*.26,Math.abs(dx)*.72);
+ s.el.dataset.direction=direction;s.el.style.setProperty("--swipe-x",shift+"px");s.el.style.setProperty("--swipe-rotate",reducedMotion()?"0deg":Math.max(-5,Math.min(5,dx/s.width*12))+"deg");
+ const overlay=s.el.querySelector(".swipe-feedback"),badge=s.el.querySelector(".swipe-badge");if(overlay)overlay.style.opacity=String(opacity);
+ if(badge&&s.lastDirection!==direction){badge.innerHTML=feedIcon(direction)+(direction==="like"?"LIKE":"DISLIKE");s.lastDirection=direction;}
+}
 function resetSwipe(s){
- if(!s)return;s.el.classList.remove("dragging");s.el.style.removeProperty("--swipe-x");
+ if(!s)return;cancelGestureFrame(s);s.el.classList.remove("dragging");s.el.style.removeProperty("--swipe-x");s.el.style.removeProperty("--swipe-rotate");
  const overlay=s.el.querySelector(".swipe-feedback");if(overlay)overlay.style.opacity="0";
  try{if(s.el.hasPointerCapture?.(s.pointerId))s.el.releasePointerCapture(s.pointerId);}catch{}
 }
+function reactionDirection(dx,dy,threshold,elapsed){
+ if(Math.abs(dx)<=1.35*Math.abs(dy))return null;
+ const flick=elapsed>0&&elapsed<=220&&Math.abs(dx)>=Math.max(27,threshold*.60)&&Math.abs(dx)/elapsed>=.45;
+ return Math.abs(dx)>=threshold||flick?(dx>0?"like":"dislike"):null;
+}
 document.addEventListener("pointerdown",e=>{
- if(swipe||e.isPrimary===false||(e.pointerType==="mouse"&&e.button!==0)||e.target.closest?.(".comment-overlay"))return;
- const el=e.target.closest?.("[data-swipe-id]");if(!el)return;swipeClickUntil=0;
- swipe={el,id:el.dataset.swipeId,pointerId:e.pointerId,x:e.clientX,y:e.clientY,axis:null,threshold:Math.max(40,Math.min(75,el.getBoundingClientRect().width*.14))};
+ if(e.isPrimary===false){if(swipe){const s=swipe;swipe=null;suppressMediaClick(s);resetSwipe(s);}return;}
+ if(swipe||(e.pointerType==="mouse"&&e.button!==0)||e.target.closest?.(".comment-overlay"))return;
+ const el=e.target.closest?.("[data-swipe-id]");if(!el)return;swipeClickUntil=0;swipeClickPost=null;
+ const width=Math.max(1,el.getBoundingClientRect().width);
+ swipe={el,id:el.dataset.swipeId,pointerId:e.pointerId,x:e.clientX,y:e.clientY,dx:0,axis:null,width,start:gestureClock(),threshold:Math.max(38,Math.min(72,width*.15)),frame:null};
 });
 document.addEventListener("pointermove",e=>{
- const s=swipe;if(!s||e.pointerId!==s.pointerId)return;
- const dx=e.clientX-s.x,dy=e.clientY-s.y;
- if(!s.axis&&Math.max(Math.abs(dx),Math.abs(dy))>=8){
-  if(Math.abs(dx)>1.4*Math.abs(dy)){s.axis="x";s.el.classList.add("dragging");try{s.el.setPointerCapture(e.pointerId);}catch{}}
-  else if(Math.abs(dy)>Math.abs(dx)){swipeClickUntil=Date.now()+350;swipe=null;resetSwipe(s);return;}
+ const s=swipe;if(!s||e.pointerId!==s.pointerId)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;
+ if(!s.axis&&Math.max(Math.abs(dx),Math.abs(dy))>=9){
+  if(Math.abs(dx)>1.35*Math.abs(dy)){s.axis="x";s.el.classList.add("dragging");try{s.el.setPointerCapture(e.pointerId);}catch{}}
+  else if(Math.abs(dy)>=Math.abs(dx)*.95){swipe=null;suppressMediaClick(s);resetSwipe(s);return;}
  }
  if(s.axis!=="x")return;
- if(e.cancelable)e.preventDefault();
- const direction=dx>=0?"like":"dislike",opacity=Math.min(1,Math.abs(dx)/s.threshold);
- s.el.dataset.direction=direction;s.el.style.setProperty("--swipe-x",Math.max(-90,Math.min(90,dx*.48))+"px");
- const overlay=s.el.querySelector(".swipe-feedback"),badge=s.el.querySelector(".swipe-badge");
- if(overlay)overlay.style.opacity=String(opacity);
- if(badge&&s.lastDirection!==direction){badge.innerHTML=feedIcon(direction)+(direction==="like"?"LIKE":"DISLIKE");s.lastDirection=direction;}
+ if(e.cancelable)e.preventDefault();s.dx=dx;
+ if(s.frame===null){if(typeof requestAnimationFrame==="function")s.frame=requestAnimationFrame(()=>paintSwipe(s));else paintSwipe(s);}
 },{passive:false});
 document.addEventListener("pointerup",e=>{
  const s=swipe;if(!s||e.pointerId!==s.pointerId)return;swipe=null;
- const direction=s.axis==="x"?swipeDirection(e.clientX-s.x,e.clientY-s.y,s.threshold):null;
- if(s.axis==="x"||Math.hypot(e.clientX-s.x,e.clientY-s.y)>=8)swipeClickUntil=Date.now()+350;
+ const dx=e.clientX-s.x,dy=e.clientY-s.y,elapsed=gestureClock()-s.start;
+ const moved=Math.hypot(dx,dy)>=9;
+ const direction=s.axis==="x"?reactionDirection(dx,dy,s.threshold,elapsed):null;
+ if(s.axis==="x"||moved)suppressMediaClick(s);
  resetSwipe(s);
  if(direction&&applySwipeReaction(s.id,direction))toast(direction==="like"?"Liked":"Disliked");
 });
-function cancelSwipe(e){if(swipe&&e.pointerId===swipe.pointerId){const s=swipe;swipe=null;resetSwipe(s);}}
+function cancelSwipe(e){if(swipe&&e.pointerId===swipe.pointerId){const s=swipe;swipe=null;suppressMediaClick(s);resetSwipe(s);}}
 document.addEventListener("pointercancel",cancelSwipe);
 document.addEventListener("lostpointercapture",cancelSwipe);
-document.addEventListener("click",e=>{if(Date.now()<swipeClickUntil&&e.target.closest?.("[data-swipe-id]")){e.preventDefault();e.stopPropagation();}},true);
+document.addEventListener("click",e=>{const el=e.target.closest?.("[data-swipe-id]");if(el&&el.dataset.swipeId===swipeClickPost&&Date.now()<swipeClickUntil&&e.detail!==0){e.preventDefault();e.stopPropagation();}},true);
 
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!document.getElementById("settingsPanel").hidden){setSettingsOpen(false);return;}const id=Object.keys(state.openComments).find(k=>state.openComments[k]);if(id){closeCommentOverlay(id);render();document.getElementById("feed-"+id)?.querySelector?.('button[data-action="comment"]')?.focus?.({preventScroll:true});}});
 document.addEventListener("click",e=>{const id=Object.keys(state.openComments).find(k=>state.openComments[k]);if(!id||e.target.closest?.(".comment-overlay"))return;const action=e.target.closest?.("button[data-action]");if(action?.dataset.action==="comment"&&action.dataset.id===id)return;if(action?.dataset.action==="profileComment")return;closeCommentOverlay(id);document.getElementById("comments-"+id)?.remove?.();document.getElementById("feed-"+id)?.querySelector?.('button[data-action="comment"]')?.setAttribute("aria-expanded","false");},true);
