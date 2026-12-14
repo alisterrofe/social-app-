@@ -47,11 +47,11 @@ function followerGrowth({followers,engagedFollowers,normalUplift,viralUplift=0,c
  return {rawRate,adjustedRate,multiplier,bonus,uplift,entitlementLog:Math.log1p(uplift)};
 }
 
-function graceInactivity({createdAt,now,inactiveDays,previousDays=0,approvedBreak=false}){
- num(createdAt,"created");num(now,"now",createdAt);num(inactiveDays,"inactive");num(previousDays,"previous");
+function graceInactivity({createdAt,now,inactiveDays,previousEffectiveDays=0,approvedBreak=false}){
+ num(createdAt,"created");num(now,"now",createdAt);num(inactiveDays,"inactive");num(previousEffectiveDays,"previous");
  const age=(now-createdAt)/C.day;if(age<=30||approvedBreak)return {inactiveLog:0,engagementFactor:1,status:"grace-or-break"};
  // No penalty for elapsed grace days; inactivity clock restarts when grace ends.
- const days=Math.min(inactiveDays,age-30),prev=Math.min(previousDays,Math.max(0,age-30));
+ const days=Math.min(inactiveDays,age-30),prev=Math.min(previousEffectiveDays,days);
  const target=d=>Math.min(.15,.0025*Math.max(0,d-30));
  return {inactiveLog:Math.max(0,Math.log1p(-target(prev))-Math.log1p(-target(days))),engagementFactor:days>=15&&days<=30?.9:1,status:days>90?"inactive-market":days>60?"purchase-review":"normal"};
 }
@@ -125,6 +125,7 @@ function testV3(){
  ok(followerGrowth({followers:100,engagedFollowers:100,normalUplift:.025,viralUplift:.025}).uplift===.05,"post cap");
  ok(graceInactivity({createdAt:0,now:29*d,inactiveDays:29}).inactiveLog===0,"grace");
  ok(graceInactivity({createdAt:0,now:31*d,inactiveDays:31}).inactiveLog===0,"post grace clock");
+ ok(graceInactivity({createdAt:0,now:61*d,inactiveDays:61,previousEffectiveDays:30}).inactiveLog>0,"incremental inactivity after grace");
  ok(monthlyReview({now:29*d,lastReviewAt:0,currentReference:.01,targetReference:.02,complete:true}).status==="not-due","review timing");
  ok(monthlyReview({now:30*d,lastReviewAt:0,currentReference:.01,targetReference:.02,complete:true}).logAdjustment===Math.log(1.05),"review cap");
  ok(feeBps(1000000000n)===200n&&feeBps(100000000000n)===2000n,"fee ends");
