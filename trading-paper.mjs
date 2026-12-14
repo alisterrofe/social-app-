@@ -1,6 +1,6 @@
 // Paper trading only. Equal-size whole-order matching demo; no external money, partial fills, or persistence.
 import {quoteTrade,selfTest} from "./creator-token.mjs";
-function createPaperMarket({quoteTrade,tokenSupply=100000,creatorOwner="creator",inventoryOwner="public-inventory"}){
+function createPaperMarket({quoteTrade,tokenSupply=100000,creatorOwner="creator",inventoryOwner="public-inventory",executionGuard=null}){
  if(!Number.isSafeInteger(tokenSupply)||tokenSupply<1||tokenSupply>100000||creatorOwner===inventoryOwner)throw Error("Invalid launch");
  const accounts=new Map(),orders=new Map(),fills=[],audit=[],usedOrderIds=new Set();
  let seq=0,halted=false,last=null;
@@ -25,6 +25,8 @@ function createPaperMarket({quoteTrade,tokenSupply=100000,creatorOwner="creator"
   if(!maker){if(side==="buy")a.reservedCash+=o.reservation;else a.reservedTokens+=quantity;orders.set(id,o);usedOrderIds.add(id);audit.push({type:"order",id,side});return {status:"open",id};}
   const buyer=side==="buy"?a:account(maker.account),seller=side==="sell"?a:account(maker.account);
   const q=quoteTrade({quantity,pricePicopounds:maker.limitPrice});
+  const guard=executionGuard?executionGuard({price:maker.limitPrice,side,quantity}):null;
+  if(guard&&guard.action!=="allow"&&guard.action!=="at-limit"){halted=true;audit.push({type:"guard-halt",id,reason:guard.action});usedOrderIds.add(id);return {status:"halted",guard};}
   const makerAccount=account(maker.account);
   if(buyer.cash<q.buyerDebitPence||seller.tokens<quantity)throw Error("Invariant violation");
   if(maker.side==="buy")makerAccount.reservedCash-=maker.reservation;else makerAccount.reservedTokens-=quantity;
@@ -32,7 +34,7 @@ function createPaperMarket({quoteTrade,tokenSupply=100000,creatorOwner="creator"
   fees.operating+=q.operatingPence;fees.stability+=q.stabilityPence;fees.fraud+=q.fraudPence;
   orders.delete(maker.id);usedOrderIds.add(id);
   const fill={id:"fill-"+seq,maker:maker.id,taker:id,quantity,pricePicopounds:maker.limitPrice,buyerOwner:buyer.owner,sellerOwner:seller.owner,aggressor:side,settled:true,verified:true,grossPence:q.grossPence,feePence:q.totalFeePence,gbp:Number(q.grossPence)/100,paper:true};
-  fills.push(fill);last=maker.limitPrice;audit.push({type:"fill",id,maker:maker.id});return {status:"filled",fill:{...fill}};
+  fills.push(fill);last=maker.limitPrice;audit.push({type:"fill",id,maker:maker.id});if(guard?.action==="at-limit"){halted=true;audit.push({type:"guard-halt-at-limit",id});}return {status:"filled",fill:{...fill},halted};
  }
  function snapshot(){return {paper:true,halted,lastPricePicopounds:last,accounts:[...accounts].map(([id,a])=>({id,...a})),orders:[...orders.values()].map(o=>({...o})),fills:fills.map(f=>({...f})),fees:{...fees},audit:audit.map(x=>({...x}))};}
  return {addAccount,place,cancel,setHalt,snapshot};
